@@ -1,0 +1,69 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #251d23;
+  background: #f8f5f6;
+  font-synthesis: none;
+}
+body { margin: 0; }
+.workspace { width: min(100% - 2rem, 68rem); margin: 2rem auto; }
+.brand { display: flex; align-items: center; gap: .7rem; font-weight: 750; }
+.brand span {
+  display: grid; place-items: center; width: 2rem; height: 2rem;
+  border-radius: .55rem; color: white; background: #a81443;
+}
+.welcome {
+  margin-top: 2.5rem; padding: clamp(2rem, 7vw, 5rem);
+  border-radius: 1.5rem; background: linear-gradient(130deg, #43112b, #a81443);
+  color: white;
+}
+h1 {
+  max-width: 12ch; margin: 0; font-size: clamp(2.3rem, 7vw, 5rem);
+  letter-spacing: -.055em; line-height: 1;
+}
+p { margin: 1.3rem 0 0; line-height: 1.6; color: #fae8ee; }
+.layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.25rem; margin-top: 2.5rem; }
+.layout .welcome { margin: 0; }
+.account {
+  align-self: start; box-sizing: border-box; margin: 0; padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid #ebdce2; border-radius: 1.5rem; background: white; color: #251d23;
+}
+.account h2 { margin: 0 0 1.25rem; font-size: 1.65rem; line-height: 1.15; }
+.account form, .account label { display: grid; gap: .65rem; }
+.account form { gap: 1rem; }
+.account label { font-weight: 650; }
+.account input {
+  box-sizing: border-box; width: 100%; min-height: 2.75rem; padding: .5rem .7rem;
+  border: 1px solid #a28592; border-radius: .55rem; font: inherit; font-weight: 400;
+}
+.account button { min-height: 2.75rem; border-radius: .55rem; font: inherit; font-weight: 650; cursor: pointer; }
+.account button:disabled { opacity: .65; cursor: wait; }
+.account :focus-visible { outline: 2px solid #a81443; outline-offset: 3px; }
+.primary { padding: .5rem 1rem; color: white; background: #a81443; border: 1px solid #a81443; }
+.secondary { margin-top: .75rem; color: #851137; background: none; border: 0; padding: .25rem; text-align: left; }
+.account .error { margin: 0; color: #9b1531; }
+.account .identity { margin: 0 0 1.25rem; overflow-wrap: anywhere; color: #523d48; }
+@media (max-width: 48rem) {
+  .layout { grid-template-columns: 1fr; margin-top: 1.5rem; }
+}
+.dashboard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, .36fr); gap: 1.25rem; margin-top: 2.5rem; }
+.tasks h1 { max-width: none; font-size: clamp(2.2rem, 5vw, 3.8rem); }
+.task-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; margin: 1.5rem 0; }
+.task-stats div { padding: .75rem; background: #f8edf1; border-radius: .6rem; }
+.task-stats dt { font-size: .875rem; }
+.task-stats dd { margin: .25rem 0 0; font-size: 1.4rem; font-weight: 750; }
+.account .task-form { grid-template-columns: minmax(0, 1fr) auto; align-items: end; margin-top: 1rem; }
+.task-note { color: #523d48; }
+.task-list { list-style: none; margin: 1rem 0 0; padding: 0; }
+.task-list li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .5rem 0; border-top: 1px solid #ebdce2; }
+.account .task-check { display: flex; align-items: center; flex: 1 1 10rem; min-width: 0; overflow-wrap: anywhere; }
+.task-check input { width: 1.15rem; min-height: 1.15rem; flex: 0 0 auto; accent-color: #a81443; }
+.task-check input:checked + span { text-decoration: line-through; color: #69515d; }
+.task-list .secondary { margin: 0; }
+.task-actions { display: flex; gap: .5rem; align-items: center; }
+@media (max-width: 48rem) {
+  .dashboard { grid-template-columns: 1fr; margin-top: 1.5rem; }
+}
+@media (max-width: 24rem) {
+  .account .task-form { grid-template-columns: 1fr; }
+  .task-stats div { padding: .5rem; }
+}
